@@ -136,29 +136,13 @@
 
         private void InitializeArrays()
         {
-            lanesOne[0] = LaneOne1;
-            lanesOne[1] = LaneOne2;
-            lanesOne[2] = LaneOne3;
-            lanesOne[3] = LaneOne4;
-            lanesOne[4] = LaneOne5;
-
-            lanesTwo[0] = LaneTwo1;
-            lanesTwo[1] = LaneTwo2;
-            lanesTwo[2] = LaneTwo3;
-            lanesTwo[3] = LaneTwo4;
-            lanesTwo[4] = LaneTwo5;
-
-            lanesMenuOne[0] = MenuOneLane1;
-            lanesMenuOne[1] = MenuOneLane2;
-            lanesMenuOne[2] = MenuOneLane3;
-            lanesMenuOne[3] = MenuOneLane4;
-            lanesMenuOne[4] = MenuOneLane5;
-
-            lanesMenuTwo[0] = MenuTwoLane1;
-            lanesMenuTwo[1] = MenuTwoLane2;
-            lanesMenuTwo[2] = MenuTwoLane3;
-            lanesMenuTwo[3] = MenuTwoLane4;
-            lanesMenuTwo[4] = MenuTwoLane5;
+            for (int i = 1; i <= LANES_COUNT; i++)
+            {
+                lanesOne[i - 1] = (Label)Controls.Find($"LaneOne{i}", true)[0];
+                lanesTwo[i - 1] = (Label)Controls.Find($"LaneTwo{i}", true)[0];
+                lanesMenuOne[i - 1] = (Label)Controls.Find($"MenuOneLane{i}", true)[0];
+                lanesMenuTwo[i - 1] = (Label)Controls.Find($"MenuTwoLane{i}", true)[0];
+            }
         }
 
         private void RaceGame_KeyDown(object sender, KeyEventArgs e)
